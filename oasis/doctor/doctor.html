@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Doctor Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="doctor-style.css">
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card glass-effect neon-glow">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-blue-500/20 rounded-lg border border-blue-500/30">
+                        <i data-lucide="users" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Active Patients</p>
+                        <p class="text-2xl text-white font-semibold">147</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card glass-effect">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-red-500/20 rounded-lg border border-red-500/30">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-red-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">High Risk Cases</p>
+                        <p class="text-2xl text-white font-semibold">23</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card glass-effect neon-glow-cyan">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-cyan-500/20 rounded-lg border border-cyan-500/30">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Prediction Accuracy</p>
+                        <p class="text-2xl text-white font-semibold">94.2%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card glass-effect">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-gray-500/20 rounded-lg border border-gray-500/30">
+                        <i data-lucide="pill" class="w-6 h-6 text-gray-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Avg. Resistance</p>
+                        <p class="text-2xl text-white font-semibold">24.8%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="card glass-effect">
+                <h3 class="text-lg mb-4 text-white font-medium">Patient Search</h3>
+                <div class="relative mb-4">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input id="search-input" placeholder="Search patients..." class="pl-10 w-full p-2 bg-gray-900/50 border border-gray-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div id="patient-list-container" class="space-y-3 max-h-[400px] overflow-y-auto">
+                    </div>
+            </div>
+
+            <div id="patient-details-container" class="card lg:col-span-2 glass-effect">
+                </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card glass-effect neon-glow">
+                <h3 class="text-lg mb-4 flex items-center space-x-2 text-white font-medium">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i>
+                    <span>Hospital Resistance Trends</span>
+                </h3>
+                <div class="h-[300px]">
+                    <canvas id="resistance-trends-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="card glass-effect neon-glow-cyan">
+                <h3 class="text-lg mb-4 flex items-center space-x-2 text-white font-medium">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 text-cyan-400"></i>
+                    <span>Pathogen Resistance by Type</span>
+                </h3>
+                <div class="h-[300px]">
+                    <canvas id="pathogen-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="doctor-script.js"></script>
+</body>
+</html>

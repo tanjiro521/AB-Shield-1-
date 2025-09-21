@@ -1,0 +1,296 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(270deg, #141e30, #243b55, #0f2027, #2c5364);
+  background-size: 800% 800%;
+  animation: gradientMove 15s ease infinite;
+  overflow-x: hidden;
+  position: relative;
+  color: white;
+}
+
+/* Floating Pills */
+.floating-pills { position: absolute; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.floating-pills .pill {
+  position: absolute;
+  width: 60px; opacity: 0.6;
+  bottom: -100px;
+  animation: floatPills 18s linear infinite;
+}
+.floating-pills .pill:nth-child(1) { left: 15%; animation-duration: 15s; }
+.floating-pills .pill:nth-child(2) { left: 50%; animation-duration: 20s; width: 50px; }
+.floating-pills .pill:nth-child(3) { left: 80%; animation-duration: 22s; width: 70px; }
+
+@keyframes floatPills {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translateY(-400px) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+}
+
+/* Title */
+header {
+  margin-top: 40px;
+  text-align: center;
+  z-index: 2;
+}
+header h1.glow {
+  font-size: 2.5rem;
+  color: #00f2fe;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+header p {
+  margin-top: 5px;
+  font-size: 1.1rem;
+  color: #ddd;
+}
+
+/* Glow animation */
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00f2fe, 0 0 20px #4facfe; }
+  to   { text-shadow: 0 0 20px #00f2fe, 0 0 40px #4facfe; }
+}
+
+/* Two login boxes container */
+.login-container {
+  display: flex;
+  gap: 40px;
+  z-index: 2;
+  margin: 50px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Login box */
+.login-box {
+  width: 320px;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: center;
+  animation: cardAppear 1.2s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.login-box:hover { transform: translateY(-10px) scale(1.03); }
+
+.login-box::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(#00f2fe, #4facfe, #00f2fe);
+  animation: rotateBorder 6s linear infinite;
+  z-index: -1;
+}
+.login-box::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: rgba(20, 30, 48, 0.95);
+  border-radius: 12px;
+  z-index: -1;
+}
+
+.login-icon {
+  width: 80px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #00f2fe;
+}
+
+/* Inputs */
+.input-group { position: relative; margin: 20px 0; }
+.input-group input {
+  width: 100%; padding: 12px 10px; border: none; outline: none;
+  border-radius: 8px; background: transparent; color: #fff; font-size: 16px;
+  border: 2px solid #4facfe; transition: 0.3s;
+}
+.input-group label {
+  position: absolute; top: 50%; left: 12px; transform: translateY(-50%);
+  color: #aaa; font-size: 14px; pointer-events: none; transition: 0.3s;
+}
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -8px; left: 8px; font-size: 12px; color: #00f2fe;
+  background: #141e30; padding: 0 4px; border-radius: 4px;
+}
+.input-group input:focus {
+  border-color: #00f2fe; box-shadow: 0 0 10px #00f2fe;
+}
+
+/* Button */
+button {
+  width: 100%; padding: 12px; margin-top: 10px; border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+  color: #141e30; font-size: 16px; font-weight: bold;
+  cursor: pointer; transition: transform 0.2s ease, background 0.3s ease;
+}
+button:hover { transform: scale(1.05); background: linear-gradient(90deg, #4facfe, #00f2fe); }
+button:active { transform: scale(0.98); }
+
+#doctorMsg, #patientMsg {
+  margin-top: 12px; font-weight: bold; font-size: 14px; text-align: center;
+}
+
+/* Info Section */
+.info-section {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 2s ease;
+}
+.info-section h2 {
+  color: #00f2fe;
+  margin-bottom: 15px;
+}
+.info-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  text-align: left;
+  animation: slideUp 1.5s ease;
+}
+.info-card p { margin-bottom: 10px; font-size: 1rem; }
+.info-card ul { margin-left: 20px; }
+.info-card li { margin: 8px 0; }
+
+/* Footer */
+footer {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+  text-align: center;
+  z-index: 2;
+}
+/* Carousel Section */
+.carousel-section {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.carousel-section h2 {
+  color: #00f2fe;
+  margin-bottom: 20px;
+  animation: fadeIn 2s ease;
+}
+
+/* Carousel Container */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Track */
+.carousel-track {
+  display: flex;
+  transition: transform 1s ease-in-out;
+}
+
+/* Each Slide */
+.carousel-item {
+  flex: 0 0 100%;
+  font-size: 1.2rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(0,242,254,0.15), rgba(79,172,254,0.15));
+  box-shadow: inset 0 0 25px rgba(0,242,254,0.5);
+  animation: fadeSlide 1s ease;
+}
+
+/* Navigation Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #777;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dot.active {
+  background: #00f2fe;
+  transform: scale(1.2);
+  box-shadow: 0 0 10px #00f2fe;
+}
+
+/* Fade-in effect */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+
+/* Animations */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes cardAppear {
+  from { transform: translateY(-30px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .login-container { flex-direction: column; align-items: center; }
+}

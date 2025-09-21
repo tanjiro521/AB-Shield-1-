@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explainable AI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        <div class="bg-white border rounded-lg shadow-sm">
+            <div class="p-6">
+                <h3 class="font-semibold text-lg flex items-center">
+                    <i data-lucide="brain" class="h-5 w-5 mr-2"></i>
+                    AI Model Explanation
+                </h3>
+                <p class="text-sm text-slate-600 mt-1">
+                    Understanding how the AI makes resistance predictions for better clinical decision-making
+                </p>
+            </div>
+            <div class="p-6 pt-0">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-blue-600 mb-2">78%</div>
+                        <h4 class="font-semibold mb-1">Predicted Resistance</h4>
+                        <p class="text-sm text-slate-600">For Meropenem against K. pneumoniae</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-green-600 mb-2">92%</div>
+                        <h4 class="font-semibold mb-1">Model Confidence</h4>
+                        <p class="text-sm text-slate-600">High confidence in this prediction</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-purple-600 mb-2">4.2k</div>
+                        <h4 class="font-semibold mb-1">Training Cases</h4>
+                        <p class="text-sm text-slate-600">Similar cases used for training</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="border-b">
+                <nav id="tab-triggers" class="flex space-x-4" aria-label="Tabs">
+                    <button data-tab="reasoning" class="tab-trigger active">AI Reasoning</button>
+                    <button data-tab="features" class="tab-trigger">Feature Importance</button>
+                    <button data-tab="performance" class="tab-trigger">Model Performance</button>
+                    <button data-tab="comparison" class="tab-trigger">Patient Profile</button>
+                </nav>
+            </div>
+
+            <div id="tab-content" class="mt-6">
+                <div id="reasoning" class="tab-pane active">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white border rounded-lg shadow-sm p-6">
+                            <h3 class="font-semibold text-lg flex items-center">
+                                <i data-lucide="target" class="h-5 w-5 mr-2"></i>
+                                Decision Path Analysis
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1 mb-4">
+                                Step-by-step reasoning process for the resistance prediction
+                            </p>
+                            <div id="decision-path-container" class="space-y-4">
+                                </div>
+                        </div>
+                        <div id="step-details-card" class="bg-white border rounded-lg shadow-sm p-6">
+                             </div>
+                    </div>
+                </div>
+
+                <div id="features" class="tab-pane hidden">
+                     <div class="bg-white border rounded-lg shadow-sm p-6">
+                        <h3 class="font-semibold text-lg flex items-center">
+                             <i data-lucide="bar-chart-3" class="h-5 w-5 mr-2"></i>
+                             Feature Importance Analysis
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-1">Which patient factors most influence the AI's resistance predictions</p>
+                        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="h-80"><canvas id="featureImportanceChart"></canvas></div>
+                            <div id="feature-explanations" class="space-y-4">
+                                 </div>
+                        </div>
+                     </div>
+                </div>
+
+                <div id="performance" class="tab-pane hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white border rounded-lg shadow-sm p-6">
+                            <h3 class="font-semibold text-lg flex items-center">
+                                <i data-lucide="trending-up" class="h-5 w-5 mr-2"></i>
+                                Model Performance Metrics
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-1 mb-4">How well the AI performs compared to clinical benchmarks</p>
+                            <div id="model-metrics-container" class="space-y-4">
+                                </div>
+                        </div>
+                        <div class="bg-white border rounded-lg shadow-sm p-6 space-y-4">
+                             <h3 class="font-semibold text-lg">Model Validation</h3>
+                             <p class="text-sm text-slate-600 mt-1">Continuous monitoring ensures reliable predictions</p>
+                             <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <div class="flex items-center mb-1">
+                                    <i data-lucide="check-circle" class="h-4 w-4 text-green-600 mr-2"></i>
+                                    <h5 class="font-medium text-sm text-green-900">Model Status: Optimal</h5>
+                                </div>
+                                <p class="text-sm text-green-700">Last validation: January 20, 2024</p>
+                             </div>
+                             <div class="space-y-3 text-sm">
+                                <div class="flex justify-between"><span>Training Data Size</span><span class="font-medium">24,500 cases</span></div>
+                                <div class="flex justify-between"><span>Validation Set</span><span class="font-medium">6,125 cases</span></div>
+                                <div class="flex justify-between"><span>Cross-validation Folds</span><span class="font-medium">10-fold CV</span></div>
+                                <div class="flex justify-between"><span>Last Update</span><span class="font-medium">Weekly</span></div>
+                             </div>
+                             <button class="w-full text-center border py-2 px-4 rounded-md text-sm hover:bg-slate-100">View Technical Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="comparison" class="tab-pane hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white border rounded-lg shadow-sm p-6">
+                            <h3 class="font-semibold text-lg">Patient Risk Profile</h3>
+                            <p class="text-sm text-slate-600 mt-1">How this patient compares to the general population</p>
+                            <div class="mt-4 h-80"><canvas id="radarChart"></canvas></div>
+                        </div>
+                        <div class="bg-white border rounded-lg shadow-sm p-6 space-y-4">
+                            <h3 class="font-semibold text-lg">Risk Factor Analysis</h3>
+                            <p class="text-sm text-slate-600 mt-1">Key differences that influence resistance prediction</p>
+                            <div class="p-3 bg-red-50 text-red-700 rounded-lg border border-red-200">
+                                <div class="flex items-center mb-2 font-medium text-red-900"><i data-lucide="alert-circle" class="h-4 w-4 mr-2"></i>High-Risk Factors</div>
+                                <ul class="text-sm space-y-1 list-disc list-inside">
+                                    <li>Previous carbapenem exposure (95/100 risk score)</li>
+                                    <li>ICU admission with mechanical ventilation</li>
+                                    <li>Immunocompromised status</li>
+                                </ul>
+                            </div>
+                             <div class="p-3 bg-yellow-50 text-yellow-700 rounded-lg border border-yellow-200">
+                                <div class="flex items-center mb-2 font-medium text-yellow-900"><i data-lucide="alert-circle" class="h-4 w-4 mr-2"></i>Moderate Risk Factors</div>
+                                <ul class="text-sm space-y-1 list-disc list-inside">
+                                    <li>Age over 65 years</li>
+                                    <li>Multiple comorbidities</li>
+                                    <li>Extended hospital stay</li>
+                                </ul>
+                            </div>
+                             <div class="p-3 bg-green-50 text-green-700 rounded-lg border border-green-200">
+                                <div class="flex items-center mb-2 font-medium text-green-900"><i data-lucide="check-circle" class="h-4 w-4 mr-2"></i>Protective Factors</div>
+                                <ul class="text-sm space-y-1 list-disc list-inside">
+                                    <li>No recent quinolone exposure</li>
+                                    <li>Good renal function</li>
+                                    <li>Responsive to previous treatments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>

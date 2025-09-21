@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor & Patient Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="floating-pills">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="pill">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="pill">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="pill">
+  </div>
+
+  
+  <header>
+    <h1>💊 AB Shield 💊</h1>
+    <p>Select your role to login</p>
+  </header>
+
+ 
+  <div class="login-container">
+    
+    
+    <div class="login-box doctor-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" 
+           alt="Doctor Icon" class="login-icon">
+      <h2>Doctor Login</h2>
+      <form id="doctorForm">
+        <div class="input-group">
+          <input type="text" id="doctorId" required>
+          <label>Doctor ID</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="doctorPassword" required>
+          <label>Password</label>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <p id="doctorMsg"></p>
+    </div>
+
+    
+    <div class="login-box patient-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/3063/3063176.png" 
+           alt="Patient Icon" class="login-icon">
+      <h2>Patient Login</h2>
+      <form id="patientForm">
+        <div class="input-group">
+          <input type="text" id="customerId" required>
+          <label>Customer ID</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="patientPassword" required>
+          <label>Password</label>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <p id="patientMsg"></p>
+    </div>
+  </div>
+  
+
+  <footer>
+    <p>© 2025 Medical Portal | Secure Login</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

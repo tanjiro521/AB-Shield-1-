@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Map in Plain JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="flow-map-container">
+        <div class="tabs-list">
+            <button class="tabs-trigger active" data-tab="map">Hospital Map</button>
+            <button class="tabs-trigger" data-tab="timeline">Timeline</button>
+            <button class="tabs-trigger" data-tab="transmission">Transmission Events</button>
+        </div>
+
+        <div class="tabs-content-wrapper">
+            <div id="map" class="tabs-content active">
+                <h3 class="floor-title">Floor 3 - ICU & Emergency</h3>
+                <div class="map-area">
+                    </div>
+            </div>
+
+            <div id="timeline" class="tabs-content">
+                <h3>Outbreak Timeline</h3>
+                <p>Timeline details would go here.</p>
+            </div>
+
+            <div id="transmission" class="tabs-content">
+                <h3>Transmission Events</h3>
+                <p>Transmission event details would go here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
